@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Help | FindMyBook</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">FindMy<span>Book</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="allbooks.html">All Books</a></li>
+    <li class="dropdown">
+      <a href="allbooks.html">Genres ▾</a>
+      <ul class="dropdown-menu">
+        <li><a href="romance.html">Romance</a></li>
+        <li><a href="fiction.html">Fiction</a></li>
+        <li><a href="Fantasy.html">Fantasy</a></li>
+        <li><a href="Selfhelp.html">Self Help</a></li>
+        <li><a href="Educational.html">Educational</a></li>
+        <li><a href="Mystery.html">Mystery</a></li>
+        <li><a href="thriller.html">Thriller</a></li>
+      </ul>
+    </li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+    <li><a href="wishlist.html">Wishlist (<span id="wish-count">0</span>)</a></li>
+    <li><a href="profile.html">My Profile</a></li>
+    <li><a href="login.html" class="btn btn-outline">Login</a></li>
+    <li><a href="signup.html" class="btn">Sign Up</a></li>
+  </ul>
+</nav>
+    <header class="genre-banner">
+        <p class="eyebrow">WE'RE HERE TO HELP</p>
+        <h1>Contact & Help</h1>
+        <p>Have a question or facing an issue? We'd love to hear from you.</p>
+    </header>
+
+    <main class="container contact-container">
+
+        <section class="contact-section">
+            <h2>Send Us a Message</h2>
+            <p>Fill out the form below and let us know how we can help.</p>
+
+            <form id="contactForm">
+
+                <label for="contactName">Your Name</label>
+                <input type="text" id="contactName"
+                    placeholder="Enter your name" required>
+
+                <label for="contactEmail">Email Address</label>
+                <input type="email" id="contactEmail"
+                    placeholder="Enter your email" required>
+
+                <label for="contactSubject">Subject</label>
+                <select id="contactSubject" required>
+                    <option value="">Select a subject</option>
+                    <option value="General Question">General Question</option>
+                    <option value="Technical Issue">Technical Issue</option>
+                    <option value="Book Suggestion">Book Suggestion</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="contactMessage">Your Message</label>
+                <textarea id="contactMessage" rows="5"
+                    placeholder="Write your message here..." required></textarea>
+
+                <button type="submit" class="btn">Send Message</button>
+
+                <p id="formMessage"></p>
+
+            </form>
+        </section>
+
+        <section class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq-item">
+                <h3>What is FindMyBook?</h3>
+                <p>FindMyBook is a platform that helps readers discover books from different genres.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Can I save my favourite books?</h3>
+                <p>Yes! You can add books to your wishlist and keep track of your favourite titles.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Can I search for books by genre?</h3>
+                <p>Yes! You can explore different genres and discover books that interest you.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>How can I report a problem?</h3>
+                <p>You can use the contact form above to describe your issue.</p>
+            </div>
+        </section>
+
+        </main>
+<footer class="site-footer">
+  <div class="footer-content">
+    <div class="footer-about">
+      <h2>FindMy<span>Book</span></h2>
+      <p>Discover books, explore new genres and find your next favourite read, all in one place.</p>
+    </div>
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a>
+      <a href="allbooks.html">All Books</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="wishlist.html">Wishlist</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 FindMyBook | Created by Group (IoBM) - ICT Project</p>
+  </div>
+</footer>
+    <script src="script.js"></script>
+    <script src="contact.js"></script>
+</body>
+</html>
