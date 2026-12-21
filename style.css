@@ -1045,23 +1045,55 @@ nav {
   border-radius: 6px;
   cursor: pointer;
 }
-/* Mobile / tablet fix */
+/* ========== RESPONSIVE ========== */
 img { max-width: 100%; }
 
+@media (max-width: 950px) {
+  .all-books-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 @media (max-width: 900px) {
+  .thriller-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nav-links { gap: 0.5rem 0.9rem; justify-content: center; }
   .nav-links a:not(.btn) { font-size: 0.85rem; }
-  .dropdown-menu { position: static; display: none; }
-  .dropdown:hover .dropdown-menu { display: block; }
+  .dropdown-menu { position: static; }
 }
+
+@media (max-width: 700px) {
+  .about-features { grid-template-columns: 1fr; }
+  .about-section { padding: 22px; }
+}
+
+@media (max-width: 650px) {
+  .all-books-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+  .all-books-heading { align-items: flex-start; flex-direction: column; }
+  .all-books-grid .book-card img { height: 190px; }
+}
+
 @media (max-width: 600px) {
-  nav { justify-content: center; }
-  .genre-banner h1,
-  .genre-banner h2 { font-size: 26px; }
+  nav { position: static; justify-content: center; }
+  .hero { padding: 2.5rem 5%; }
+  .search-box { flex-direction: column; }
+  .search-box input, .search-box .btn { width: 100%; }
+  .genre-banner h1, .genre-banner h2 { font-size: 26px; }
   .section-title { font-size: 24px; }
   .container { padding: 0 15px; }
-  .search-box { flex-direction: column; }
-  .book-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .book-card { padding: 0.8rem; }
   .book-card img { height: 190px; }
+  .book-actions { grid-template-columns: 1fr; }
+  .footer-content { flex-direction: column; }
+  .contact-section, .faq-section { padding: 22px; }
+  #contactForm button { width: 100%; }
+  #contactForm input, #contactForm select, #contactForm textarea { font-size: 16px; }
+}
+
+@media (max-width: 550px) {
+  .thriller-grid { grid-template-columns: 1fr; }
+  .thriller-heading { align-items: flex-start; flex-direction: column; }
+  .thriller-grid .book-card img { height: 300px; }
+}
+
+@media (max-width: 380px) {
+  .book-grid, .all-books-grid { grid-template-columns: 1fr; }
 }
