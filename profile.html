@@ -7,31 +7,18 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav>
-  <a href="index.html" class="logo">FindMy<span>Book</span></a>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="allbooks.html">All Books</a></li>
-    <li class="dropdown">
-      <button type="button" class="dropbtn" onclick="this.parentElement.classList.toggle('open')">Genres ▾</button>
-      <ul class="dropdown-menu">
-        <li><a href="romance.html">Romance</a></li>
-        <li><a href="fiction.html">Fiction</a></li>
-        <li><a href="Fantasy.html">Fantasy</a></li>
-        <li><a href="Selfhelp.html">Self Help</a></li>
-        <li><a href="Educational.html">Educational</a></li>
-        <li><a href="Mystery.html">Mystery</a></li>
-        <li><a href="thriller.html">Thriller</a></li>
-      </ul>
-    </li>
-    <li><a href="about.html">About Us</a></li>
-    <li><a href="contact.html">Contact Us</a></li>
-    <li><a href="wishlist.html">Wishlist (<span id="wish-count">0</span>)</a></li>
-    <li><a href="profile.html">My Profile</a></li>
-    <li><a href="login.html" class="btn btn-outline">Login</a></li>
-    <li><a href="signup.html" class="btn">Sign Up</a></li>
-  </ul>
-</nav>
+
+  <nav>
+    <a href="index.html" class="logo">FindMy<span>Book</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="wishlist.html">Wishlist (<span id="wish-count">0</span>)</a></li>
+      <li><a href="profile.html" class="active">My Profile</a></li>
+      <li><a href="login.html" class="btn btn-outline">Login</a></li>
+      <li><a href="signup.html" class="btn">Sign Up</a></li>
+    </ul>
+  </nav>
+
   <main class="container">
     <section style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 2.25rem; display: flex; align-items: center; gap: 1.75rem; flex-wrap: wrap; margin-bottom: 3rem;">
       <div id="userAvatar" style="width: 82px; height: 82px; border-radius: 999px; background: linear-gradient(135deg, #0f172a 0%, #b45309 100%); color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2.2rem; font-weight: 700; box-shadow: var(--shadow-sm);">
@@ -45,30 +32,16 @@
     </section>
 
     <h2 class="section-title">
-      <span style="color: var(--accent); font-size: 1.1rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; letter-spacing: 0.12em;"></span>
+      <span style="color: var(--accent); font-size: 1.1rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; letter-spacing: 0.12em;">01 /</span>
       Top Four Favourites
     </h2>
     <div class="book-grid" id="favBooksGrid"></div>
   </main>
-<footer class="site-footer">
-  <div class="footer-content">
-    <div class="footer-about">
-      <h2>FindMy<span>Book</span></h2>
-      <p>Discover books, explore new genres and find your next favourite read, all in one place.</p>
-    </div>
-    <div class="footer-links">
-      <h3>Quick Links</h3>
-      <a href="index.html">Home</a>
-      <a href="allbooks.html">All Books</a>
-      <a href="about.html">About Us</a>
-      <a href="contact.html">Contact Us</a>
-      <a href="wishlist.html">Wishlist</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>&copy; 2026 FindMyBook | Created by Group (IoBM) - ICT Project</p>
-  </div>
-</footer>
+
+  <footer>
+    <p>&copy; 2026 FindMyBook &mdash; Editorial Book Discovery</p>
+  </footer>
+
   <script src="script.js"></script>
 </body>
 </html>
