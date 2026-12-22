@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - FindMyBook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">FindMy<span>Book</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="wishlist.html">Wishlist (<span id="wish-count">0</span>)</a></li>
+      <li><a href="profile.html" class="active">My Profile</a></li>
+      <li><a href="login.html" class="btn btn-outline">Login</a></li>
+      <li><a href="signup.html" class="btn">Sign Up</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <section style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 2.25rem; display: flex; align-items: center; gap: 1.75rem; flex-wrap: wrap; margin-bottom: 3rem;">
+      <div id="userAvatar" style="width: 82px; height: 82px; border-radius: 999px; background: linear-gradient(135deg, #0f172a 0%, #b45309 100%); color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2.2rem; font-weight: 700; box-shadow: var(--shadow-sm);">
+        A
+      </div>
+      <div>
+        <span class="badge" style="margin-bottom: 0.45rem;">Curated Reader</span>
+        <h1 id="profileName" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2.2rem; font-weight: 700; color: var(--primary); line-height: 1.15; margin-bottom: 0.25rem;">Reader Profile</h1>
+        <p id="profileEmail" style="color: var(--muted); font-size: 0.94rem;">reader@findmybook.com</p>
+      </div>
+    </section>
+
+    <h2 class="section-title">
+      <span style="color: var(--accent); font-size: 1.1rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; letter-spacing: 0.12em;">01 /</span>
+      Top Four Favourites
+    </h2>
+    <div class="book-grid" id="favBooksGrid"></div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 FindMyBook &mdash; Editorial Book Discovery</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

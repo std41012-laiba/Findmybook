@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Thriller Books | FindMyBook</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="index.html" class="logo">
+            FindMy<span>Book</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li>
+                <a href="wishlist.html">
+                    Wishlist (<span id="wish-count">0</span>)
+                </a>
+            </li>
+            <li><a href="profile.html">My Profile</a></li>
+            <li><a href="login.html" class="btn btn-outline">Login</a></li>
+            <li><a href="signup.html" class="btn">Sign Up</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- Thriller Banner -->
+    <header class="genre-banner">
+        <p class="eyebrow">EXPLORE OUR COLLECTION</p>
+
+        <h1>Thriller Books Collection</h1>
+
+        <p>
+            Enter a world of suspense, unexpected twists,
+            mysterious characters and unforgettable stories.
+        </p>
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="container thriller-container">
+
+        <div class="thriller-heading">
+            <div>
+                <h2 class="section-title">Explore Thriller Books</h2>
+                <p class="collection-description">
+                    Discover your next page-turning adventure.
+                </p>
+            </div>
+
+            <span id="book-count" class="book-count">
+                10 Books
+            </span>
+        </div>
+
+
+        <!-- Search Bar -->
+        <div class="thriller-search">
+            <input
+                type="text"
+                id="thrillerSearch"
+                placeholder="Search by book title or author..."
+            >
+        </div>
+
+
+        <!-- Books will be displayed here -->
+        <div class="book-grid thriller-grid" id="thrillerGrid">
+        </div>
+
+        <p id="noResults" class="no-results" hidden>
+            No books found. Try searching for another title or author.
+        </p>
+
+    </main>
+
+
+    <!-- Book Details Popup -->
+    <dialog id="bookDialog" class="book-dialog">
+        <button class="dialog-close" id="closeDialog">&times;</button>
+
+        <div id="dialogContent"></div>
+    </dialog>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            &copy; 2026 FindMyBook |
+            Discover Your Next Favourite Book
+        </p>
+    </footer>
+
+
+    <script src="thriller.js"></script>
+
+</body>
+</html>

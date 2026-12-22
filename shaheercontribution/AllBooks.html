@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Books | FindMyBook</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">
+            FindMy<span>Book</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="About.html">About Us</a></li>
+            <li><a href="Contact.html">Contact Us</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="profile.html">My Profile</a></li>
+        </ul>
+    </nav>
+
+    <header class="genre-banner">
+        <p class="eyebrow">EXPLORE OUR LIBRARY</p>
+        <h1>Discover All Books</h1>
+        <p>Explore different genres, authors and stories in one place.</p>
+    </header>
+
+    <main class="container all-books-container">
+
+        <div class="all-books-heading">
+            <div>
+                <h2 class="section-title">Our Book Collection</h2>
+                <p class="collection-description">
+                    Find your next favourite read.
+                </p>
+            </div>
+
+            <span id="allBookCount" class="book-count">0 Books</span>
+        </div>
+
+        <div class="all-books-search">
+            <input
+                type="text"
+                id="allBooksSearch"
+                placeholder="Search books by title or author..."
+            >
+        </div>
+
+        <div class="all-books-filters">
+            <button class="filter-btn active" data-genre="All">All Books</button>
+            <button class="filter-btn" data-genre="Romance">Romance</button>
+            <button class="filter-btn" data-genre="Fiction">Fiction</button>
+            <button class="filter-btn" data-genre="Fantasy">Fantasy</button>
+            <button class="filter-btn" data-genre="Self-help">Self-help</button>
+            <button class="filter-btn" data-genre="Educational">Educational</button>
+            <button class="filter-btn" data-genre="Mystery">Mystery</button>
+            <button class="filter-btn" data-genre="Thriller">Thriller</button>
+        </div>
+
+        <div class="book-grid all-books-grid" id="allBooksGrid">
+            <!-- Books will be displayed using JavaScript -->
+        </div>
+
+        <p id="allBooksNoResults" class="no-results" hidden>
+            No books found. Try another search.
+        </p>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-about">
+                <h2>FindMy<span>Book</span></h2>
+                <p>Discover books, explore new genres and find your next favourite read.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="About.html">About Us</a>
+                <a href="Contact.html">Contact Us</a>
+                <a href="AllBooks.html">All Books</a>
+                <a href="wishlist.html">Wishlist</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 FindMyBook. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="allBooks.js"></script>
+
+</body>
+</html>
