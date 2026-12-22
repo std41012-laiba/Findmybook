@@ -7,38 +7,51 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <nav>
-    <a href="index.html" class="logo">FindMy<span>Book</span></a>
-    <ul class="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="wishlist.html">Wishlist (<span id="wish-count">0</span>)</a></li>
-      <li><a href="profile.html">My Profile</a></li>
-      <li><a href="login.html" class="btn btn-outline">Login</a></li>
-      <li><a href="signup.html" class="btn">Sign Up</a></li>
-    </ul>
-  </nav>
-
-  <header class="hero">
+<nav>
+  <a href="index.html" class="logo">FindMy<span>Book</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="allbooks.html">All Books</a></li>
+    <li class="dropdown">
+      <button type="button" class="dropbtn" onclick="this.parentElement.classList.toggle('open')">Genres ▾</button>
+      <ul class="dropdown-menu">
+        <li><a href="romance.html">Romance</a></li>
+        <li><a href="fiction.html">Fiction</a></li>
+        <li><a href="Fantasy.html">Fantasy</a></li>
+        <li><a href="Selfhelp.html">Self Help</a></li>
+        <li><a href="Educational.html">Educational</a></li>
+        <li><a href="Mystery.html">Mystery</a></li>
+        <li><a href="thriller.html">Thriller</a></li>
+      </ul>
+    </li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+    <li><a href="wishlist.html">Wishlist (<span id="wish-count">0</span>)</a></li>
+    <li><a href="profile.html">My Profile</a></li>
+    <li><a href="login.html" class="btn btn-outline">Login</a></li>
+    <li><a href="signup.html" class="btn">Sign Up</a></li>
+  </ul>
+</nav>  <header class="hero">
     <h1>Discover Your Next Favorite Book</h1>
     <p>Explore books and save your favorites to read later.</p>
     <div class="search-box">
       <input type="text" id="searchInput" placeholder="Search by book title or author...">
-      <button onclick="searchBooks()">Search</button>
+      <button class="btn" onclick="searchBooks()">Search</button>
     </div>
   </header>
 
   <div class="container">
     <h2 class="section-title">Explore Genres</h2>
     <div class="genres">
-      <span class="genre-pill" onclick="filterGenre('All')">All Books</span>
-      <span class="genre-pill" onclick="filterGenre('Romance')">Romance</span>
-      <span class="genre-pill" onclick="filterGenre('Fiction')">Fiction</span>
-      <span class="genre-pill" onclick="filterGenre('Fantasy')">Fantasy</span>
-      <span class="genre-pill" onclick="filterGenre('Self-help')">Self-help</span>
-      <span class="genre-pill" onclick="filterGenre('Educational')">Educational</span>
-      <span class="genre-pill" onclick="filterGenre('Mystery')">Mystery</span>
-      <span class="genre-pill" onclick="filterGenre('Thriller')">Thriller</span>
+      <a href="index.html" class="genre-pill" style="text-decoration:none">All Books</a>
+      <a href="romance.html" class="genre-pill" style="text-decoration:none">Romance</a>
+      <span class="genre-pill">Fiction</span>
+      <a href="Fantasy.html" class="genre-pill" style="text-decoration:none">Fantasy</a>
+      <a href="Selfhelp.html" class="genre-pill" style="text-decoration:none">Self-help</a>
+      <a href="Educational.html" class="genre-pill" style="text-decoration:none">Educational</a>
+      <a href="Mystery.html" class="genre-pill" style="text-decoration:none">Mystery</a>
+      <a href="fiction.html" class="genre-pill" style="text-decoration:none">Fiction</a>
+      <span class="genre-pill">Thriller</span>
     </div>
 
     <h2 class="section-title">Trending Books!</h2>
@@ -47,11 +60,26 @@
     <h2 class="section-title" style="margin-top: 4rem;">Suggested Books For You</h2>
     <div class="book-grid" id="suggestedGrid"></div>
   </div>
-
-  <footer>
+<footer class="site-footer">
+  <div class="footer-content">
+    <div class="footer-about">
+      <h2>FindMy<span>Book</span></h2>
+      <p>Discover books, explore new genres and find your next favourite read, all in one place.</p>
+    </div>
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a>
+      <a href="allbooks.html">All Books</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="wishlist.html">Wishlist</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
     <p>&copy; 2026 FindMyBook | Created by Group (IoBM) - ICT Project</p>
-  </footer>
-
+  </div>
+</footer>
   <script src="script.js"></script>
+  <script src="search.js"></script>
 </body>
 </html>
