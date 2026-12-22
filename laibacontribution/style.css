@@ -1,0 +1,284 @@
+
+/* =========================================
+   LAIBA: FICTION AND ROMANCE PAGES
+========================================= */
+
+.genre-banner {
+  background: linear-gradient(135deg, var(--green-mid), var(--green-light));
+  color: white;
+  text-align: center;
+  padding: 28px 20px;
+}
+
+.genre-banner h1,
+.genre-banner h2 {
+  font-size: 34px;
+  margin-bottom: 6px;
+}
+
+.genre-banner .eyebrow {
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 6px;
+}
+
+.genre-banner p {
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* =========================================
+   LAIBA: TRENDING BOOKS
+========================================= */
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+/* =========================================
+   LAIBA: SEARCH RESULTS AND SEARCH BAR
+========================================= */
+
+.page-search {
+  display: block;
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  outline: none;
+  margin-bottom: 25px;
+}
+
+.page-search:focus {
+  border-color: var(--green-light);
+}
+
+/* =========================================
+   LAIBA: BOOK CARDS
+========================================= */
+
+.book-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.book-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.12);
+}
+
+.book-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 0.8rem;
+}
+
+.book-card h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.book-card p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+/* =========================================
+   LAIBA: FAVORITES AND BOOK ACTION BUTTONS
+========================================= */
+
+.book-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.book-actions button {
+  padding: 6px 4px;
+  min-height: 34px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--green);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.book-actions button:hover {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+
+.book-actions .favorite-active {
+  background: var(--gold);
+  color: var(--green);
+  border-color: var(--gold);
+}
+
+/* =========================================
+   LAIBA: BOOK RATINGS
+========================================= */
+
+.book-card .book-rating {
+  color: var(--green-light);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =========================================
+   LAIBA: BOOK DETAILS POPUP
+========================================= */
+
+.book-dialog {
+  border: none;
+  border-radius: 18px;
+  padding: 30px;
+  width: min(90%, 550px);
+  max-height: 85vh;
+  overflow-y: auto;
+  margin: auto;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.book-dialog::backdrop {
+  background: rgba(31, 61, 54, 0.65);
+}
+
+.dialog-close {
+  display: block;
+  margin-left: auto;
+  border: none;
+  background: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.dialog-book-image {
+  width: 130px;
+  height: 190px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 20px;
+}
+
+.dialog-book-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2rem;
+  color: var(--green);
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.dialog-book-author {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 15px;
+}
+
+.dialog-book-description {
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+/* =========================================
+   LAIBA: RATE AND REVIEW FORM
+========================================= */
+
+.review-form {
+  margin-top: 15px;
+  padding: 15px;
+  background: #f8f3f7;
+  border-radius: 10px;
+}
+
+.review-form h4 {
+  margin-bottom: 10px;
+}
+
+.rating-stars {
+  margin: 10px 0;
+}
+
+.rating-stars span {
+  font-size: 30px;
+  color: #e6a400;
+  cursor: pointer;
+  margin-right: 4px;
+}
+
+.rating-stars span.selected {
+  color: #e6a400;
+}
+
+.review-form textarea {
+  width: 100%;
+  min-height: 85px;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  resize: vertical;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.review-form .submit-review {
+  padding: 9px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* =========================================
+   LAIBA: RESPONSIVE BOOK LAYOUT
+========================================= */
+
+@media (max-width: 600px) {
+  .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .book-card {
+    padding: 0.8rem;
+  }
+
+  .book-card img {
+    height: 190px;
+  }
+
+  .book-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .book-grid {
+    grid-template-columns: 1fr;
+  }
+}
