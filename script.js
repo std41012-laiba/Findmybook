@@ -5,8 +5,10 @@
 
 
 // ==========================================
-// GENRE PAGES: SEARCH AND BOOK BUTTONS
+// SECTION 1: GENRE PAGES
+// RESPONSIBILITY: LAIBA / SHARED
 // ==========================================
+// Search, Favorites, Wishlist, Details and Reviews
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -16,6 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (!container || !bookGrid || bookGrid.id) return;
 
+  // Get saved data from localStorage
   function getSaved(key) {
     try {
       const list = JSON.parse(localStorage.getItem(key) || "[]");
@@ -25,6 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  // Escape special HTML characters
   function escapeText(text) {
     return String(text).replace(/[&<>"']/g, function (c) {
       return {
@@ -37,7 +41,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // SEARCH BAR
+  // LAIBA: Search books by title or author
   const searchBox = document.createElement("input");
   searchBox.type = "text";
   searchBox.className = "page-search";
@@ -58,7 +62,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // BOOK DETAILS POPUP
+  // LAIBA: Create book details popup
   const dialog = document.createElement("dialog");
   dialog.className = "book-dialog";
 
@@ -91,12 +95,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const description = paragraphs[1].innerText;
     const image = card.querySelector("img").getAttribute("src");
 
-    // RATING LINE
+    // Display average rating
     const ratingLine = document.createElement("p");
     ratingLine.className = "book-rating";
     paragraphs[0].after(ratingLine);
 
-    // BOOK BUTTONS
+    // Create book action buttons
     const actions = document.createElement("div");
     actions.className = "book-actions";
 
@@ -113,7 +117,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const detailsButton = actions.querySelector('[data-action="details"]');
     const reviewButton = actions.querySelector('[data-action="review"]');
 
-    // REFRESH BOOK INFORMATION
+    // Update buttons and book ratings
     function refresh() {
 
       const isFavorite = getSaved("favoriteBooks")
@@ -153,7 +157,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
 
-    // FAVORITES AND WISHLIST
+    // LAIBA: Add or remove Favorites and Wishlist books
     function toggleSaved(key) {
 
       let saved = getSaved(key);
@@ -203,7 +207,7 @@ document.addEventListener("DOMContentLoaded", function () {
       refresh();
     });
 
-    // VIEW DETAILS
+    // LAIBA: Display complete book details
     detailsButton.addEventListener("click", function () {
 
       dialogContent.innerHTML =
@@ -225,16 +229,12 @@ document.addEventListener("DOMContentLoaded", function () {
       dialog.showModal();
     });
 
-
-    // ======================================
-    // RATE & REVIEW - CLICKABLE STAR POPUP
-    // ======================================
-
+    // LAIBA: Rate and Review popup
     reviewButton.addEventListener("click", function () {
 
       let selectedRating = 0;
 
-      // CREATE RATING POPUP
+      // Create rating popup
       const ratingDialog = document.createElement("dialog");
 
       ratingDialog.style.padding = "25px";
@@ -263,7 +263,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       const stars = ratingDialog.querySelectorAll("[data-star]");
 
-      // SELECT STARS
+      // Select and highlight stars
       stars.forEach(function (star) {
 
         star.addEventListener("click", function () {
@@ -286,7 +286,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       });
 
-      // CANCEL RATING
+      // Cancel rating
       ratingDialog.querySelector(".rating-cancel")
         .addEventListener("click", function () {
 
@@ -295,7 +295,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
-      // OK - OPEN REVIEW POPUP
+      // Submit rating and ask for review
       ratingDialog.querySelector(".rating-ok")
         .addEventListener("click", function () {
 
@@ -307,7 +307,6 @@ document.addEventListener("DOMContentLoaded", function () {
           ratingDialog.close();
           ratingDialog.remove();
 
-          // REVIEW POPUP
           const review = prompt("Write your review:");
 
           if (review === null) return;
@@ -317,7 +316,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
           }
 
-          // SAVE REVIEW
+          // Save rating and review
           const reviews = getSaved("bookReviews");
 
           reviews.push({
@@ -350,11 +349,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 // ==========================================
-// WISHLIST AND PROFILE PAGE
+// SECTION 2: WISHLIST AND PROFILE
+// RESPONSIBILITY: AREESHA
 // ==========================================
+// Displays wishlist and favorite books on user pages
 
 document.addEventListener("DOMContentLoaded", function () {
 
+  // Get saved books
   function getBooks(key) {
     try {
       const list = JSON.parse(localStorage.getItem(key) || "[]");
@@ -364,6 +366,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  // Update wishlist count
   function updateCount() {
 
     const count = document.getElementById("wish-count");
@@ -373,6 +376,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  // Display wishlist or favorite books
   function showBooks(gridId, key, limit) {
 
     const grid = document.getElementById(gridId);
@@ -394,6 +398,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "<p>" + book.author + "</p>" +
         '<button class="btn">Remove</button>';
 
+      // Remove saved book
       card.querySelector("button").addEventListener("click", function () {
 
         const remaining = getBooks(key)
@@ -408,6 +413,7 @@ document.addEventListener("DOMContentLoaded", function () {
       grid.appendChild(card);
     });
 
+    // Show message when wishlist is empty
     const empty = document.getElementById("emptyWishlist");
 
     if (empty && gridId === "wishlistGrid") {
@@ -415,6 +421,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  // Display wishlist and top four favorite books
   showBooks("wishlistGrid", "wishlistBooks", 100);
   showBooks("favBooksGrid", "favoriteBooks", 4);
 
@@ -425,9 +432,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 // ==========================================
-// LOGIN AND SIGNUP
+// SECTION 3: LOGIN AND SIGNUP
+// RESPONSIBILITY: AREESHA
 // ==========================================
+// Handles login and account creation
 
+// Handle login form
 function handleLogin(event) {
 
   event.preventDefault();
@@ -437,6 +447,7 @@ function handleLogin(event) {
   window.location.href = "index.html";
 }
 
+// Handle signup form
 function handleSignup(event) {
 
   event.preventDefault();
@@ -459,11 +470,14 @@ function handleSignup(event) {
 
 
 // ==========================================
-// SUGGESTED BOOKS RECOMMENDATION SYSTEM
+// SECTION 4: SUGGESTED BOOKS
+// RESPONSIBILITY: LAIBA
 // ==========================================
+// Tracks user activity and recommends books
 
 document.addEventListener("DOMContentLoaded", function () {
 
+  // Get recommendation data
   function getData(key) {
 
     try {
@@ -474,11 +488,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  // Save recommendation data
   function saveData(key, data) {
     localStorage.setItem(key, JSON.stringify(data));
   }
 
-  // TRACK BOOKS OPENED BY USER
+  // Track books opened by the user
   function trackBook(book) {
 
     let history = getData("viewedBooks");
@@ -490,7 +505,7 @@ document.addEventListener("DOMContentLoaded", function () {
     saveData("viewedBooks", history.slice(0, 100));
   }
 
-  // COLLECT BOOKS FROM GENRE PAGES
+  // Collect books from genre pages
   const banner = document.querySelector(".genre-banner h2");
   const cards = document.querySelectorAll(".book-card");
 
@@ -520,6 +535,7 @@ document.addEventListener("DOMContentLoaded", function () {
         image: image
       };
 
+      // Add or update book in catalog
       let catalog = getData("bookCatalog");
 
       if (!catalog.some(b => b.title === title)) {
@@ -534,7 +550,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // TRACK VIEW DETAILS CLICKS
+  // Track View Details clicks
   document.addEventListener("click", function (event) {
 
     const detailsButton =
@@ -564,7 +580,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // TRACK SEARCHES
+  // Track user searches
   document.addEventListener("input", function (event) {
 
     if (
@@ -586,12 +602,13 @@ document.addEventListener("DOMContentLoaded", function () {
     saveData("bookSearchHistory", searches.slice(0, 30));
   });
 
-  // DISPLAY SUGGESTED BOOKS ON HOMEPAGE
+  // Find homepage recommendation section
   const suggestedGrid =
     document.getElementById("suggestedGrid");
 
   if (!suggestedGrid) return;
 
+  // Default recommended books
   const defaultBooks = [
 
     {
@@ -637,13 +654,14 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   ];
 
+  // Get saved catalog and user history
   const catalog = getData("bookCatalog");
   const viewed = getData("viewedBooks");
   const searches = getData("bookSearchHistory");
 
   const genreScores = {};
 
-  // BOOK OPENING HISTORY
+  // Score genres based on viewed books
   viewed.forEach(function (book) {
 
     if (book.genre) {
@@ -652,7 +670,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // SEARCH HISTORY
+  // Score genres based on searches
   searches.forEach(function (query) {
 
     catalog.forEach(function (book) {
@@ -668,13 +686,14 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // FIND MOST EXPLORED GENRE
+  // Find user's most explored genre
   const preferredGenre = Object.keys(genreScores).sort(
     (a, b) => genreScores[b] - genreScores[a]
   )[0];
 
   let suggestions;
 
+  // Select books from preferred genre
   if (preferredGenre) {
 
     const preferredBooks = catalog.filter(function (book) {
@@ -687,6 +706,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     suggestions = preferredBooks.slice(0, 6);
 
+    // Add default books if recommendations are fewer than six
     if (suggestions.length < 6) {
 
       const extraBooks = defaultBooks.filter(function (book) {
@@ -704,10 +724,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   } else {
 
+    // Show default books if there is no user history
     suggestions = defaultBooks;
   }
 
-  // SHOW RECOMMENDED BOOKS
+  // Display recommended books on homepage
   suggestedGrid.innerHTML = "";
 
   suggestions.forEach(function (book) {
