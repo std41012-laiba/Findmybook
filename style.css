@@ -1096,4 +1096,30 @@ img { max-width: 100%; }
 
 @media (max-width: 380px) {
   .book-grid, .all-books-grid { grid-template-columns: 1fr; }
+}/* ===== PHONE HEADER + GENRES FIX ===== */
+.dropbtn {
+  background: none;
+  border: none;
+  color: white;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dropdown:focus-within .dropdown-menu { display: none; }
+.dropdown.open .dropdown-menu { display: block; }
+
+@media (hover: hover) {
+  .dropdown:hover .dropdown-menu { display: block; }
+}
+
+@media (max-width: 600px) {
+  nav { padding: 0.5rem 3%; gap: 0.4rem; }
+  .logo { font-size: 1.4rem; }
+  .nav-links { gap: 0.3rem 0.7rem; }
+  .nav-links a:not(.btn), .dropbtn { font-size: 0.78rem; padding: 0.15rem 0; }
+  .nav-links .btn { padding: 0.3rem 0.7rem; font-size: 0.75rem; border-radius: 8px; }
+  .dropdown::after { display: none; }
+  .dropdown-menu { min-width: 150px; margin-top: 4px; }
 }
