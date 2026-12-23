@@ -1,0 +1,11 @@
+Brand Identity:
+Suggest a clean name, tagline, and color palette for a student-friendly online book discovery website.
+
+Headings & Body Content:
+Write short headings and intro lines for Fantasy, Self-help, Educational, and Mystery book sections.
+
+Product Descriptions:
+Generate concise one-line descriptions and author names for 10 popular books in each genre.
+
+Contact & Footer Details:
+Write a book-request contact form heading, field placeholders, and footer credit line for FindMyBook.
